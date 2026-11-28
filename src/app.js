@@ -40,4 +40,8 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
+// --- API Routes ---
+const patientApiRoutes = require('./routes/api/patientRoutes');
+app.use('/api/patients', patientApiRoutes);
+
 module.exports = app;
