@@ -2,4 +2,4 @@
 
 A complete clinic appointment scheduling, billing, and notification system built with Node.js, Express, and SQLite.
 
-Status Icons Active: Appointments labeled with visual emoji icons.
+Status Colors & Icons Active: Appointments visually highlighted by state color palette and status indicator badges.
