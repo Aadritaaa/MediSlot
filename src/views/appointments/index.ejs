@@ -1,0 +1,56 @@
+<%- include('../partials/header', { title: 'Appointments Management' }) %>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+  <h2>Clinic Appointments</h2>
+  <a href="/appointments/new" class="btn btn-primary" data-testid="btn-book-appointment">+ Book Appointment</a>
+</div>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Slot</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody data-testid="appointments-table-body">
+      <% if (appointments.length === 0) { %>
+        <tr><td colspan="7" style="text-align: center; color: #64748b;">No appointments scheduled yet.</td></tr>
+      <% } else { %>
+        <% appointments.forEach(a => { %>
+          <tr data-testid="appointment-row-<%= a.id %>">
+            <td>#<%= a.id %></td>
+            <td><strong><%= a.patient_name %></strong></td>
+            <td><%= a.doctor_name %></td>
+            <td><%= a.date %></td>
+            <td><%= a.time_slot %></td>
+            <td>
+              <span class="badge" data-testid="status-<%= a.id %>" style="padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 12px; background: <%= a.status === 'BOOKED' ? '#e0f2fe; color: #0369a1;' : (a.status === 'COMPLETED' ? '#dcfce7; color: #15803d;' : '#fee2e2; color: #b91c1c;') %>">
+                <%= a.status %>
+              </span>
+            </td>
+            <td>
+              <% if (a.status === 'BOOKED') { %>
+                <form method="POST" action="/appointments/<%= a.id %>/complete" style="display: inline;">
+                  <button type="submit" class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;" data-testid="btn-complete-<%= a.id %>">Complete</button>
+                </form>
+                <form method="POST" action="/appointments/<%= a.id %>/cancel" style="display: inline; margin-left: 4px;">
+                  <button type="submit" class="btn" style="background: #ef4444; color: white; padding: 4px 8px; font-size: 12px;" data-testid="btn-cancel-<%= a.id %>">Cancel</button>
+                </form>
+              <% } else if (a.status === 'COMPLETED') { %>
+                <a href="/billing/new?appointmentId=<%= a.id %>" class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;" data-testid="btn-invoice-<%= a.id %>">Invoice</a>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

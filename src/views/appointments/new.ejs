@@ -1,0 +1,51 @@
+<%- include('../partials/header', { title: 'Book New Appointment' }) %>
+
+<div style="max-width: 600px; margin: 0 auto;">
+  <div style="margin-bottom: 20px;">
+    <a href="/appointments" style="color: #64748b; text-decoration: none; font-size: 14px;">&larr; Back to Appointments</a>
+    <h2 style="margin-top: 8px;">Book Consultation</h2>
+  </div>
+
+  <div class="card">
+    <form method="POST" action="/appointments" data-testid="form-book-appointment">
+      <div class="form-group">
+        <label>Select Patient *</label>
+        <select name="patientId" required class="form-control" data-testid="select-patient">
+          <option value="">-- Choose Patient --</option>
+          <% patients.forEach(p => { %>
+            <option value="<%= p.id %>"><%= p.name %> (Phone: <%= p.phone %>)</option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Select Doctor *</label>
+        <select name="doctorId" required class="form-control" data-testid="select-doctor">
+          <option value="">-- Choose Doctor --</option>
+          <% doctors.forEach(d => { %>
+            <option value="<%= d.id %>"><%= d.name %> (<%= d.specialization %> - $<%= d.consultation_fee %>)</option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Consultation Date *</label>
+        <input type="date" name="date" required class="form-control" data-testid="input-appointment-date" />
+      </div>
+
+      <div class="form-group">
+        <label>Time Slot (e.g. 09:00, 09:30, 10:00) *</label>
+        <input type="text" name="timeSlot" required placeholder="09:00" class="form-control" data-testid="input-appointment-slot" />
+      </div>
+
+      <div class="form-group">
+        <label>Reason / Chief Complaint</label>
+        <input type="text" name="reason" placeholder="e.g. Annual physical exam" class="form-control" data-testid="input-appointment-reason" />
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%; padding: 10px;" data-testid="btn-submit-booking">Confirm Booking</button>
+    </form>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
