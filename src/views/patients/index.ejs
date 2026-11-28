@@ -1,0 +1,44 @@
+<%- include('../partials/header', { title: 'Patients Registry' }) %>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+  <h2>Patient Directory</h2>
+  <a href="/patients/new" class="btn btn-primary" data-testid="btn-add-patient">+ Register New Patient</a>
+</div>
+
+<div class="card">
+  <form method="GET" action="/patients" style="display: flex; gap: 10px; margin-bottom: 16px;">
+    <input type="text" name="q" value="<%= query %>" placeholder="Search by patient name or phone..." class="form-control" data-testid="input-patient-search" />
+    <button type="submit" class="btn btn-primary" data-testid="btn-search-patient">Search</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>DOB</th>
+        <th>Gender</th>
+        <th>Address</th>
+      </tr>
+    </thead>
+    <tbody data-testid="patients-table-body">
+      <% if (patients.length === 0) { %>
+        <tr><td colspan="6" style="text-align: center; color: #64748b;">No patients found.</td></tr>
+      <% } else { %>
+        <% patients.forEach(p => { %>
+          <tr data-testid="patient-row-<%= p.id %>">
+            <td>#<%= p.id %></td>
+            <td><strong><%= p.name %></strong></td>
+            <td><%= p.phone %></td>
+            <td><%= p.dob %></td>
+            <td><%= p.gender || '-' %></td>
+            <td><%= p.address || '-' %></td>
+          </tr>
+        <% }) %>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>
