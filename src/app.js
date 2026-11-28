@@ -1,8 +1,10 @@
-// src/app.js — Complete Express application setup with all modules
+// src/app.js — Complete Express application setup with all modules and Swagger
 const express = require('express');
 const path = require('path');
 const session = require('express-session');
 const flash = require('connect-flash');
+const swaggerUi = require('swagger-ui-express');
+const swaggerSpec = require('./docs/swagger');
 
 const app = express();
 
@@ -39,6 +41,9 @@ app.use((req, res, next) => {
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
+
+// --- Swagger / OpenAPI Interactive Documentation ---
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 // --- Web Views Routes ---
 const authWebRoutes = require('./routes/web/authWebRoutes');
