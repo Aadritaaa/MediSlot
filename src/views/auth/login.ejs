@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MediSlot - Staff Login</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+    .login-box { background: white; width: 360px; padding: 32px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+    h2 { margin-top: 0; color: #0284c7; text-align: center; }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #475569; }
+    .form-control { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
+    .btn { width: 100%; background: #0284c7; color: white; padding: 12px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    .btn:hover { background: #0369a1; }
+    .flash-error { background: #fee2e2; color: #b91c1c; padding: 10px; border-radius: 6px; font-size: 13px; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>MediSlot Staff Login</h2>
+    <% if (typeof error !== 'undefined' && error.length > 0) { %>
+      <div class="flash-error" data-testid="login-error"><%= error %></div>
+    <% } %>
+    <form method="POST" action="/login" data-testid="login-form">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" name="username" class="form-control" placeholder="admin or receptionist" required data-testid="input-username" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" class="form-control" placeholder="••••••••" required data-testid="input-password" />
+      </div>
+      <button type="submit" class="btn" data-testid="btn-login-submit">Sign In</button>
+    </form>
+  </div>
+</body>
+</html>

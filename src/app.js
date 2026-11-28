@@ -1,4 +1,4 @@
-// src/app.js — Express application setup (separated from server for testability)
+// src/app.js — Complete Express application setup with all modules
 const express = require('express');
 const path = require('path');
 const session = require('express-session');
@@ -41,10 +41,15 @@ app.get('/health', (_req, res) => {
 });
 
 // --- Web Views Routes ---
+const authWebRoutes = require('./routes/web/authWebRoutes');
 const patientWebRoutes = require('./routes/web/patientWebRoutes');
-app.use('/patients', patientWebRoutes);
+const appointmentWebRoutes = require('./routes/web/appointmentWebRoutes');
 
-// Root redirect to patients
+app.use('/', authWebRoutes);
+app.use('/patients', patientWebRoutes);
+app.use('/appointments', appointmentWebRoutes);
+
+// Root redirect
 app.get('/', (_req, res) => {
   res.redirect('/patients');
 });
