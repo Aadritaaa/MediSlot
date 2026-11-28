@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MediSlot Wireframe - Dashboard</title>
+  <style>
+    body { font-family: sans-serif; background: #f8fafc; margin: 0; display: flex; height: 100vh; }
+    .sidebar { width: 220px; background: #1e293b; color: white; padding: 20px; box-sizing: border-box; }
+    .nav-item { padding: 10px; margin: 6px 0; background: #334155; border-radius: 4px; font-size: 14px; }
+    .main { flex: 1; padding: 24px; overflow-y: auto; }
+    .header { display: flex; justify-content: space-between; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 20px; }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .kpi-card { background: white; border: 1px solid #cbd5e1; padding: 16px; border-radius: 6px; text-align: center; }
+    .table-placeholder { background: white; border: 1px solid #cbd5e1; border-radius: 6px; padding: 16px; min-height: 250px; }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h3>MediSlot</h3>
+    <div class="nav-item">Dashboard</div>
+    <div class="nav-item">Patients</div>
+    <div class="nav-item">Doctors</div>
+    <div class="nav-item">Appointments</div>
+    <div class="nav-item">Billing</div>
+    <div class="nav-item">Logout</div>
+  </div>
+  <div class="main">
+    <div class="header">
+      <h2>Clinic Operations Dashboard</h2>
+      <span>Receptionist: Aadritaa</span>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-card"><h3>12</h3><p>Today's Appointments</p></div>
+      <div class="kpi-card"><h3>4</h3><p>Doctors on Duty</p></div>
+      <div class="kpi-card"><h3>28</h3><p>Registered Patients</p></div>
+      <div class="kpi-card"><h3>$1,450</h3><p>Daily Revenue</p></div>
+    </div>
+    <div class="table-placeholder">
+      <h4>Today's Schedule Quick-View (Wireframe Table)</h4>
+      <p style="color: #64748b;">[ Data Table: Patient Name | Doctor | Time Slot | Status | Actions ]</p>
+    </div>
+  </div>
+</body>
+</html>

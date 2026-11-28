@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MediSlot Wireframe - Book Appointment</title>
+  <style>
+    body { font-family: sans-serif; background: #f8fafc; padding: 30px; margin: 0; }
+    .container { max-width: 600px; margin: 0 auto; background: white; border: 1px solid #cbd5e1; padding: 24px; border-radius: 8px; }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-size: 14px; margin-bottom: 6px; font-weight: bold; color: #334155; }
+    select, input { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; }
+    .slot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+    .slot { border: 1px solid #3b82f6; padding: 8px; text-align: center; border-radius: 4px; background: #eff6ff; font-size: 13px; }
+    .slot.booked { border-color: #ef4444; background: #fee2e2; color: #991b1b; text-decoration: line-through; }
+    .btn { background: #10b981; color: white; padding: 10px 16px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Book New Consultation</h2>
+    <div class="form-group">
+      <label>1. Select Patient</label>
+      <select disabled><option>John Doe (ID: #1, Phone: 01711223344)</option></select>
+    </div>
+    <div class="form-group">
+      <label>2. Select Doctor & Specialty</label>
+      <select disabled><option>Dr. Sarah Connor (Cardiology - $50/visit)</option></select>
+    </div>
+    <div class="form-group">
+      <label>3. Appointment Date</label>
+      <input type="date" value="2026-11-29" disabled />
+    </div>
+    <div class="form-group">
+      <label>4. Available Slots</label>
+      <div class="slot-grid">
+        <div class="slot">09:00 AM</div>
+        <div class="slot booked">09:30 AM (Taken)</div>
+        <div class="slot">10:00 AM</div>
+        <div class="slot">10:30 AM</div>
+        <div class="slot">11:00 AM</div>
+        <div class="slot">11:30 AM</div>
+      </div>
+    </div>
+    <button class="btn" disabled>Confirm Booking</button>
+  </div>
+</body>
+</html>
