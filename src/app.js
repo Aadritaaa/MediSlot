@@ -40,6 +40,15 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
+// --- Web Views Routes ---
+const patientWebRoutes = require('./routes/web/patientWebRoutes');
+app.use('/patients', patientWebRoutes);
+
+// Root redirect to patients
+app.get('/', (_req, res) => {
+  res.redirect('/patients');
+});
+
 // --- API Routes ---
 const patientApiRoutes = require('./routes/api/patientRoutes');
 app.use('/api/patients', patientApiRoutes);

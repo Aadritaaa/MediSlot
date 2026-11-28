@@ -1,0 +1,51 @@
+<%- include('../partials/header', { title: 'Register Patient' }) %>
+
+<div style="max-width: 600px; margin: 0 auto;">
+  <div style="margin-bottom: 20px;">
+    <a href="/patients" style="color: #64748b; text-decoration: none; font-size: 14px;">&larr; Back to Patients</a>
+    <h2 style="margin-top: 8px;">Register New Patient</h2>
+  </div>
+
+  <div class="card">
+    <form method="POST" action="/patients" data-testid="form-create-patient">
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" name="name" required class="form-control" data-testid="input-patient-name" placeholder="e.g. Jane Doe" />
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number *</label>
+        <input type="text" name="phone" required class="form-control" data-testid="input-patient-phone" placeholder="e.g. 01711223344" />
+      </div>
+
+      <div class="form-group">
+        <label>Date of Birth *</label>
+        <input type="date" name="dob" required class="form-control" data-testid="input-patient-dob" />
+      </div>
+
+      <div class="form-group">
+        <label>Gender</label>
+        <select name="gender" class="form-control" data-testid="select-patient-gender">
+          <option value="">Select Gender</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" class="form-control" data-testid="input-patient-email" placeholder="jane@example.com" />
+      </div>
+
+      <div class="form-group">
+        <label>Address</label>
+        <textarea name="address" class="form-control" rows="2" data-testid="input-patient-address" placeholder="Residential address"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%; padding: 10px;" data-testid="btn-submit-patient">Save Patient Record</button>
+    </form>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
