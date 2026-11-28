@@ -15,7 +15,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Session middleware (secret should be in env var in production)
+// Session middleware
 app.use(
   session({
     secret: process.env.SESSION_SECRET || 'medislot-dev-secret',
@@ -24,10 +24,10 @@ app.use(
   })
 );
 
-// Flash messages (shown once after redirect, e.g. "Patient created!")
+// Flash messages
 app.use(flash());
 
-// Make flash messages available to all EJS templates
+// Flash locals
 app.use((req, res, next) => {
   res.locals.success = req.flash('success');
   res.locals.error = req.flash('error');
@@ -35,7 +35,7 @@ app.use((req, res, next) => {
   next();
 });
 
-// --- Health check route (used by CI and monitoring) ---
+// --- Health check route ---
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
@@ -51,6 +51,8 @@ app.get('/', (_req, res) => {
 
 // --- API Routes ---
 const patientApiRoutes = require('./routes/api/patientRoutes');
+const doctorApiRoutes = require('./routes/api/doctorRoutes');
 app.use('/api/patients', patientApiRoutes);
+app.use('/api/doctors', doctorApiRoutes);
 
 module.exports = app;
