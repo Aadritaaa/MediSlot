@@ -2,4 +2,4 @@
 
 A complete clinic appointment scheduling, billing, and notification system built with Node.js, Express, and SQLite.
 
-> **Status:** Under active development. Setup instructions coming soon.
+Status Colors Active: Appointments visually highlighted by state palette.
