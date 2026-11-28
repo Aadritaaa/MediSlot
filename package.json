@@ -1,0 +1,25 @@
+{
+  "name": "medislot-clinic-system",
+  "version": "1.0.0",
+  "description": "MediSlot: Clinic Appointment Management System - A complete appointment scheduling, billing, and notification system for medical clinics.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "jest --forceExit --detectOpenHandles",
+    "test:coverage": "jest --coverage --forceExit --detectOpenHandles",
+    "test:e2e": "jest --config jest.e2e.config.js --forceExit --detectOpenHandles",
+    "lint": "eslint src/ tests/",
+    "lint:fix": "eslint src/ tests/ --fix",
+    "seed": "node db/seed.js"
+  },
+  "keywords": [
+    "clinic",
+    "appointment",
+    "medical",
+    "express",
+    "sqlite"
+  ],
+  "author": "Aadritaa",
+  "license": "MIT"
+}
