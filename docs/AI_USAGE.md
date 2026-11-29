@@ -1,16 +1,3 @@
 # AI Usage Statement
 
-## Tool Used
-- **AI Coding Agent**: Google Antigravity (used as a pair-programming assistant).
-
-## Scope of AI Assistance
-The AI assistant was used to accelerate boilerplate generation, structure the Express/SQLite architecture, draft documentation templates, and scaffold TDD test suites across the following areas:
-1. Initial project scaffolding (`package.json`, ESLint/Prettier config, `.github/workflows/ci.yml`).
-2. Repository, service, and design pattern implementations (`Singleton`, `Factory Method`, `Adapter`, `Strategy`, `Observer`).
-3. Unit, integration, and E2E test scaffolding in Jest and Supertest.
-4. Swagger/OpenAPI setup and documentation outlines.
-
-## Student Review & Ownership
-- All generated code, SQL schemas, design patterns, and Git workflows were reviewed line-by-line by the student (**Aadritaa**).
-- All commits, branch workflows, PR reviews, merge conflict resolutions, and test runs were verified locally and via GitHub Actions.
-- The student understands every module, pattern trade-off, and test mock used in this repository and can explain them in the viva.
+I used an AI assistant, Claude, as a helper in this project, mainly for first drafts of the design pattern code and tests, documentation templates, Swagger annotations, and language polishing of my reflection essay. The project itself is my own work. I chose the clinic appointment idea, the Node.js/Express/SQLite stack and Swagger/OpenAPI as my self-learned tool, planned the six modules and the Incremental process model, and handled the full Git workflow: branches, pull requests, reviews and the merge conflict. I went through and edited the generated code, ran and checked all tests locally and on GitHub Actions, deployed the live demo on Render, and prepared the screenshots, learning log and final report myself. I can explain every part of the code in the viva.

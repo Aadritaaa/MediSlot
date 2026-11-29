@@ -7,6 +7,7 @@ const swaggerUi = require('swagger-ui-express');
 const swaggerSpec = require('./docs/swagger');
 
 const app = express();
+app.set('trust proxy', 1);
 
 // --- View engine setup ---
 app.set('view engine', 'ejs');

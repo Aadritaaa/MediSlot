@@ -22,6 +22,9 @@
   ],
   "author": "Aadritaa",
   "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "bcrypt": "^6.0.0",
     "better-sqlite3": "^13.2.0",

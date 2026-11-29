@@ -1,5 +1,7 @@
 # MediSlot — Clinic Appointment Management System
 
+🔑 **Demo Login:** username `admin` · password `admin123`
+
 ![CI Pipeline](https://github.com/Aadritaaa/MediSlot/actions/workflows/ci.yml/badge.svg)
 ![Coverage](https://img.shields.io/badge/coverage-84.94%25-brightgreen)
 ![Node.js](https://img.shields.io/badge/node-20.x%20%7C%2022.x-blue)
@@ -145,7 +147,6 @@ MediSlot/
 - [06 — Git Merge Conflict Case Study](docs/06-merge-conflict.md)
 - [07 — Testing & Coverage Report](docs/07-testing-report.md)
 - [08 — Git Workflow & PR Audit](docs/08-git-workflow.md)
-- [09 — Learning Log Template](docs/09-learning-log-TEMPLATE.md)
-- [10 — Reflection Essay Outline](docs/10-reflection-essay-OUTLINE.md)
+- [09 — Learning Log](docs/09-learning-log.md)
+- [10 — Reflection Essay](docs/10-reflection-essay.md)
 - [AI Usage Statement](docs/AI_USAGE.md)
-- [Viva Preparation Notes](docs/VIVA_NOTES.md)
