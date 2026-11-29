@@ -9,7 +9,7 @@ on:
 jobs:
   test:
     name: Lint & Unit/Integration Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         node-version: [20.x, 22.x]
@@ -31,7 +31,7 @@ jobs:
         run: npm run lint
 
       - name: Run Test Suite with Coverage
-        run: npx jest --coverage --runInBand --forceExit --detectOpenHandles
+        run: npx jest --coverage --coverageProvider=v8 --runInBand --forceExit --detectOpenHandles
 
       - name: Run E2E Tests
         run: npx jest --config jest.e2e.config.js --runInBand --forceExit --detectOpenHandles
