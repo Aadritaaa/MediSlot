@@ -1,6 +1,6 @@
 # Learning Log
 
-> Update the dates, time spent, resources, and confidence ratings below with your own honest learning notes before submitting your final report.
+
 
 | Date | What I Tried to Learn | Resource Used | Time Spent | Problem Faced | How Solved | Confidence (1–5) |
 |---|---|---|---|---|---|---|
