@@ -11,7 +11,24 @@ function getService() {
   return new PatientService(repo);
 }
 
-// GET /api/patients — List or search
+/**
+ * @openapi
+ * /api/patients:
+ *   get:
+ *     tags: [Patients]
+ *     summary: List all patients or search by name/phone
+ *     parameters:
+ *       - in: query
+ *         name: q
+ *         schema:
+ *           type: string
+ *         description: Search text (name or phone)
+ *     responses:
+ *       200:
+ *         description: List of patients
+ *       500:
+ *         description: Server error
+ */
 router.get('/', (req, res) => {
   try {
     const service = getService();
@@ -23,7 +40,33 @@ router.get('/', (req, res) => {
   }
 });
 
-// GET /api/patients/:id — Single patient
+/**
+ * @openapi
+ * /api/patients/{id}:
+ *   get:
+ *     tags: [Patients]
+ *     summary: Get one patient by ID
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Patient found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                 data:
+ *                   $ref: '#/components/schemas/Patient'
+ *       404:
+ *         description: Patient not found
+ */
 router.get('/:id', (req, res) => {
   try {
     const service = getService();
@@ -35,7 +78,45 @@ router.get('/:id', (req, res) => {
   }
 });
 
-// POST /api/patients — Create patient
+/**
+ * @openapi
+ * /api/patients:
+ *   post:
+ *     tags: [Patients]
+ *     summary: Register a new patient
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [name, phone, dob]
+ *             properties:
+ *               name:
+ *                 type: string
+ *                 example: Rahim Uddin
+ *               phone:
+ *                 type: string
+ *                 example: '01711223344'
+ *               dob:
+ *                 type: string
+ *                 format: date
+ *                 example: '1990-05-14'
+ *               gender:
+ *                 type: string
+ *                 example: Male
+ *               email:
+ *                 type: string
+ *                 example: rahim@example.com
+ *               address:
+ *                 type: string
+ *                 example: Rajshahi
+ *     responses:
+ *       201:
+ *         description: Patient created
+ *       400:
+ *         description: Validation error (missing name, invalid phone, missing date of birth)
+ */
 router.post('/', (req, res) => {
   try {
     const service = getService();
@@ -46,7 +127,31 @@ router.post('/', (req, res) => {
   }
 });
 
-// PUT /api/patients/:id — Update patient
+/**
+ * @openapi
+ * /api/patients/{id}:
+ *   put:
+ *     tags: [Patients]
+ *     summary: Update a patient
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     requestBody:
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/Patient'
+ *     responses:
+ *       200:
+ *         description: Patient updated
+ *       400:
+ *         description: Validation error
+ *       404:
+ *         description: Patient not found
+ */
 router.put('/:id', (req, res) => {
   try {
     const service = getService();
@@ -59,7 +164,24 @@ router.put('/:id', (req, res) => {
   }
 });
 
-// DELETE /api/patients/:id — Delete patient
+/**
+ * @openapi
+ * /api/patients/{id}:
+ *   delete:
+ *     tags: [Patients]
+ *     summary: Delete a patient
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Patient removed
+ *       404:
+ *         description: Patient not found
+ */
 router.delete('/:id', (req, res) => {
   try {
     const service = getService();

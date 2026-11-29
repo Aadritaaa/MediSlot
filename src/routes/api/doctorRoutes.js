@@ -11,7 +11,29 @@ function getService() {
   return new DoctorService(repo);
 }
 
-// GET /api/doctors — List all doctors
+/**
+ * @openapi
+ * /api/doctors:
+ *   get:
+ *     tags: [Doctors]
+ *     summary: List all doctors
+ *     responses:
+ *       200:
+ *         description: List of doctors
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                 count:
+ *                   type: integer
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     $ref: '#/components/schemas/Doctor'
+ */
 router.get('/', (_req, res) => {
   try {
     const service = getService();
@@ -22,7 +44,24 @@ router.get('/', (_req, res) => {
   }
 });
 
-// GET /api/doctors/:id — Get doctor details
+/**
+ * @openapi
+ * /api/doctors/{id}:
+ *   get:
+ *     tags: [Doctors]
+ *     summary: Get one doctor by ID
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Doctor found
+ *       404:
+ *         description: Doctor not found
+ */
 router.get('/:id', (req, res) => {
   try {
     const service = getService();
@@ -34,7 +73,24 @@ router.get('/:id', (req, res) => {
   }
 });
 
-// POST /api/doctors — Add doctor
+/**
+ * @openapi
+ * /api/doctors:
+ *   post:
+ *     tags: [Doctors]
+ *     summary: Add a new doctor
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/Doctor'
+ *     responses:
+ *       201:
+ *         description: Doctor created
+ *       400:
+ *         description: Validation error
+ */
 router.post('/', (req, res) => {
   try {
     const service = getService();
@@ -45,7 +101,30 @@ router.post('/', (req, res) => {
   }
 });
 
-// GET /api/doctors/:id/slots — Get doctor slots
+/**
+ * @openapi
+ * /api/doctors/{id}/slots:
+ *   get:
+ *     tags: [Doctors]
+ *     summary: Get a doctor's available slots
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *       - in: query
+ *         name: day
+ *         schema:
+ *           type: string
+ *           example: Monday
+ *         description: Filter by day of week
+ *     responses:
+ *       200:
+ *         description: List of slots
+ *       400:
+ *         description: Invalid request
+ */
 router.get('/:id/slots', (req, res) => {
   try {
     const service = getService();
@@ -59,7 +138,41 @@ router.get('/:id/slots', (req, res) => {
   }
 });
 
-// POST /api/doctors/:id/slots — Add available slot
+/**
+ * @openapi
+ * /api/doctors/{id}/slots:
+ *   post:
+ *     tags: [Doctors]
+ *     summary: Add an available time slot for a doctor
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [dayOfWeek, startTime, endTime]
+ *             properties:
+ *               dayOfWeek:
+ *                 type: string
+ *                 example: Monday
+ *               startTime:
+ *                 type: string
+ *                 example: '09:00'
+ *               endTime:
+ *                 type: string
+ *                 example: '12:00'
+ *     responses:
+ *       201:
+ *         description: Slot added
+ *       400:
+ *         description: Validation error
+ */
 router.post('/:id/slots', (req, res) => {
   try {
     const service = getService();
