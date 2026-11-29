@@ -50,15 +50,29 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 const authWebRoutes = require('./routes/web/authWebRoutes');
 const patientWebRoutes = require('./routes/web/patientWebRoutes');
 const appointmentWebRoutes = require('./routes/web/appointmentWebRoutes');
+const doctorWebRoutes = require('./routes/web/doctorWebRoutes');
+const billingWebRoutes = require('./routes/web/billingWebRoutes');
+const notificationWebRoutes = require('./routes/web/notificationWebRoutes');
 
 app.use('/', authWebRoutes);
 app.use('/patients', patientWebRoutes);
 app.use('/appointments', appointmentWebRoutes);
+app.use('/doctors', doctorWebRoutes);
+app.use('/billing', billingWebRoutes);
+app.use('/notifications', notificationWebRoutes);
 
 // Root redirect
 app.get('/', (_req, res) => {
   res.redirect('/patients');
 });
+
+// --- Observer: NotificationService listens to appointment booked/cancelled events ---
+const appointmentEvents = require('./patterns/appointmentEvents');
+const NotificationService = require('./services/notificationService');
+const Database = require('./config/db');
+// always use the current DB connection (tests reset the Singleton between runs)
+const currentDb = { prepare: (sql) => Database.getInstance().prepare(sql) };
+new NotificationService(currentDb, appointmentEvents).initSubscribers();
 
 // --- API Routes ---
 const patientApiRoutes = require('./routes/api/patientRoutes');

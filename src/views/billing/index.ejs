@@ -1,0 +1,103 @@
+<%- include('../partials/header', { title: 'Billing & Reports' }) %>
+
+<h2 style="margin-bottom: 20px;">Billing &amp; Reports</h2>
+
+<div style="display: flex; gap: 16px; margin-bottom: 24px;">
+  <div class="card" style="flex: 1;">
+    <div style="font-size: 13px; color: #64748b;">Total Invoices</div>
+    <div style="font-size: 26px; font-weight: 700;" data-testid="summary-total-invoices"><%= summary.totalInvoices %></div>
+  </div>
+  <div class="card" style="flex: 1;">
+    <div style="font-size: 13px; color: #64748b;">Paid Revenue</div>
+    <div style="font-size: 26px; font-weight: 700; color: #15803d;">$<%= summary.paidRevenue %></div>
+  </div>
+  <div class="card" style="flex: 1;">
+    <div style="font-size: 13px; color: #64748b;">Pending Revenue</div>
+    <div style="font-size: 26px; font-weight: 700; color: #b45309;">$<%= summary.pendingRevenue %></div>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom: 24px;">
+  <h3>Completed Appointments Waiting for an Invoice</h3>
+  <table>
+    <thead>
+      <tr><th>Appt</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Fee</th><th>Generate Invoice</th></tr>
+    </thead>
+    <tbody>
+      <% if (unbilled.length === 0) { %>
+        <tr><td colspan="6" style="text-align: center; color: #64748b;">Nothing to bill. Mark an appointment as Completed first.</td></tr>
+      <% } %>
+      <% unbilled.forEach(a => { %>
+        <tr>
+          <td>#<%= a.id %></td>
+          <td><%= a.patient_name %></td>
+          <td><%= a.doctor_name %></td>
+          <td><%= a.date %> <%= a.time_slot %></td>
+          <td>$<%= a.consultation_fee %></td>
+          <td>
+            <form method="POST" action="/billing/invoices" style="display: flex; gap: 6px;">
+              <input type="hidden" name="appointmentId" value="<%= a.id %>" />
+              <select name="discountType" class="form-control" style="width: 170px; padding: 4px;">
+                <option value="NONE">No discount</option>
+                <option value="SENIOR">Senior citizen</option>
+                <option value="FOLLOW_UP">Follow-up visit</option>
+              </select>
+              <button type="submit" class="btn btn-primary" style="padding: 4px 10px; font-size: 12px;">Generate</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<div class="card" style="margin-bottom: 24px;">
+  <h3>Invoices</h3>
+  <table>
+    <thead>
+      <tr><th>Invoice</th><th>Patient</th><th>Doctor</th><th>Subtotal</th><th>Discount</th><th>Total</th><th>Status</th><th>Action</th></tr>
+    </thead>
+    <tbody data-testid="invoices-table-body">
+      <% if (invoices.length === 0) { %>
+        <tr><td colspan="8" style="text-align: center; color: #64748b;">No invoices yet.</td></tr>
+      <% } %>
+      <% invoices.forEach(i => { %>
+        <tr>
+          <td>INV-<%= i.id %></td>
+          <td><%= i.patient_name %></td>
+          <td><%= i.doctor_name %></td>
+          <td>$<%= i.subtotal %></td>
+          <td><%= i.discount_type %> (-$<%= i.discount_amount %>)</td>
+          <td><strong>$<%= i.total %></strong></td>
+          <td>
+            <% const colors = { PAID: '#15803d', PENDING: '#b45309', FAILED: '#b91c1c' }; %>
+            <span style="font-weight: 600; color: <%= colors[i.status] %>;"><%= i.status %></span>
+          </td>
+          <td>
+            <% if (i.status !== 'PAID') { %>
+              <form method="POST" action="/billing/invoices/<%= i.id %>/pay">
+                <button type="submit" class="btn btn-primary" style="padding: 4px 10px; font-size: 12px;">Pay</button>
+              </form>
+            <% } else { %>
+              <span style="color: #94a3b8;">—</span>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h3>Report: Appointments per Doctor</h3>
+  <table>
+    <thead><tr><th>Doctor</th><th>Specialization</th><th>Appointments</th></tr></thead>
+    <tbody>
+      <% doctorReport.forEach(r => { %>
+        <tr><td><%= r.name %></td><td><%= r.specialization %></td><td><%= r.appointment_count %></td></tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>
