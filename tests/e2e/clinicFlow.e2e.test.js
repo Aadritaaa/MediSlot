@@ -1,4 +1,4 @@
-// tests/e2e/clinicFlow.e2e.test.js — End-to-End browser workflow test (Selenium WebDriver)
+// tests/e2e/clinicFlow.e2e.test.js — API-level end-to-end workflow tests (Supertest, no browser)
 const request = require('supertest');
 const app = require('../../src/app');
 const Database = require('../../src/config/db');
